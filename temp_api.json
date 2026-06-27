@@ -1,0 +1,271 @@
+{
+  "/api/services/buyer/all": {
+    "get": {
+      "tags": [
+        "Services"
+      ],
+      "summary": "Get Buyer Services",
+      "operationId": "get_buyer_services_api_services_buyer_all_get",
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "/api/orders/calculate-cart": {
+    "post": {
+      "tags": [
+        "Orders"
+      ],
+      "summary": "Calculate Cart",
+      "operationId": "calculate_cart_api_orders_calculate_cart_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Body"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/api/buyer/addresses/": {
+    "get": {
+      "tags": [
+        "Buyer"
+      ],
+      "summary": "Get Buyer Addresses",
+      "operationId": "get_buyer_addresses_api_buyer_addresses__get",
+      "parameters": [
+        {
+          "name": "buyer_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Buyer Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "post": {
+      "tags": [
+        "Buyer"
+      ],
+      "summary": "Add Buyer Address",
+      "operationId": "add_buyer_address_api_buyer_addresses__post",
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "Body"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/api/buyer/addresses/{addr_id}/": {
+    "put": {
+      "tags": [
+        "Buyer"
+      ],
+      "summary": "Update Buyer Address",
+      "operationId": "update_buyer_address_api_buyer_addresses__addr_id___put",
+      "parameters": [
+        {
+          "name": "addr_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Addr Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "Body"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "delete": {
+      "tags": [
+        "Buyer"
+      ],
+      "summary": "Delete Buyer Address",
+      "operationId": "delete_buyer_address_api_buyer_addresses__addr_id___delete",
+      "parameters": [
+        {
+          "name": "addr_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Addr Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/api/buyer/addresses/{addr_id}": {
+    "delete": {
+      "tags": [
+        "Buyer"
+      ],
+      "summary": "Delete Buyer Address",
+      "operationId": "delete_buyer_address_api_buyer_addresses__addr_id__delete",
+      "parameters": [
+        {
+          "name": "addr_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "title": "Addr Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
